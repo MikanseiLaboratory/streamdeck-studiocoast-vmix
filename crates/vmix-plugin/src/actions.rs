@@ -245,6 +245,11 @@ vmix_key!(
     ActionKind::ReplayCamera
 );
 vmix_key!(
+    ReplayEventAction,
+    "dev.mikanseilaboratory.vmix.replayevent",
+    ActionKind::ReplayEvent
+);
+vmix_key!(
     AudioAutoAction,
     "dev.mikanseilaboratory.vmix.audioauto",
     ActionKind::AudioAuto

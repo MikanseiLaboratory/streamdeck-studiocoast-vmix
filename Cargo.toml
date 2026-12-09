@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/vmix-pool", "crates/vmix-plugin"]
 
 [workspace.package]
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
@@ -16,6 +16,6 @@ tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-threa
 tracing = "0.1"
 urlencoding = "2.1.3"
 uuid = { version = "1", features = ["v4", "serde"] }
-# vMix 30 support. The rev is the vmix-rs `feat/vmix-30-support` commit; switch
-# to `version = "0.3.0"` (or the merged main rev) once that release is out.
-vmix-rs = { git = "https://github.com/MikanseiLaboratory/vmix-rs", rev = "c04507fa69762ed4ad38997a309f069289387c51", default-features = false, features = ["tcp", "std"] }
+# vMix 30 support, from vmix-rs main (merge of #62). Switch to
+# `version = "0.3.0"` once that release is on crates.io.
+vmix-rs = { git = "https://github.com/MikanseiLaboratory/vmix-rs", rev = "e4e43a08d6c423c424b5b131f83cb8475e868d97", default-features = false, features = ["tcp", "std"] }

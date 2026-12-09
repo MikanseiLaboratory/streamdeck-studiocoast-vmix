@@ -108,6 +108,7 @@ const DIRECT = new Set([
   "previewstep",
   "ptz",
   "replaycamera",
+  "replayevent",
   "audioauto",
   "soloalloff",
   "datasource"
@@ -797,7 +798,38 @@ function DirectFields({
     return (
       <>
         <SelectField label="Channel" value={params.channel || "selected"} options={["selected", "a", "b", "c", "d"]} labels={["Selected", "A", "B", "C", "D"]} onChange={(channel) => onChange({ ...params, channel: channel === "selected" ? "" : channel })} />
-        <NumberSelect label="Camera" value={Number(params.index) || 1} max={8} onChange={(index) => onChange({ ...params, index: String(index) })} />
+        <NumberSelect label="Camera" value={Number(params.index) || 1} max={16} onChange={(index) => onChange({ ...params, index: String(index) })} />
+        {release}
+      </>
+    );
+  }
+  if (kind === "replayevent") {
+    // vMix 30 can address replay events by ID, and export the active list.
+    const action = mode("select");
+    const exporting = action === "exportall" || action === "exportselected";
+    return (
+      <>
+        <SelectField
+          label="Action"
+          value={action}
+          options={["select", "play", "exportall", "exportselected"]}
+          labels={["Select events", "Play events", "Export all events", "Export selected events"]}
+          onChange={setMode}
+        />
+        <TextField
+          label={exporting ? "Folder" : "Event IDs"}
+          value={params.value}
+          onChange={(value) => onChange({ ...params, value })}
+        />
+        {exporting ? (
+          <SelectField
+            label="Channel"
+            value={params.channel || "current"}
+            options={["current", "a", "b", "c", "d"]}
+            labels={["Current", "A", "B", "C", "D"]}
+            onChange={(channel) => onChange({ ...params, channel: channel === "current" ? "" : channel })}
+          />
+        ) : null}
         {release}
       </>
     );
@@ -821,12 +853,14 @@ function DirectFields({
 }
 
 function showsInput(kind: string, params: ActionParams) {
+  if (kind === "replayevent") return false;
   if (kind === "transition") return !TRANSITION_BUTTONS.includes(params.effect.trim());
   if (kind === "overlay") return params.overlayMode === "toggle" || params.overlayMode === "in" || params.overlayMode === "preview" || params.overlayMode === "";
   return true;
 }
 
 function showsMix(kind: string, params: ActionParams) {
+  if (kind === "replayevent") return false;
   if (kind === "transition") return !TRANSITION_BUTTONS.includes(params.effect.trim());
   if (kind === "overlay") return params.overlayMode === "toggle" || params.overlayMode === "in" || params.overlayMode === "last" || params.overlayMode === "";
   return true;

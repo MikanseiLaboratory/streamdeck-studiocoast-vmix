@@ -30,6 +30,7 @@ pub enum ActionKind {
     PreviewStep,
     Ptz,
     ReplayCamera,
+    ReplayEvent,
     AudioAuto,
     SoloAllOff,
     DataSource,
@@ -63,6 +64,7 @@ impl ActionKind {
                 | Self::PreviewStep
                 | Self::Ptz
                 | Self::ReplayCamera
+                | Self::ReplayEvent
                 | Self::AudioAuto
                 | Self::SoloAllOff
                 | Self::DataSource

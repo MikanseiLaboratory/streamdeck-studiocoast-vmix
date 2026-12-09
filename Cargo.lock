@@ -797,7 +797,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "vmix-core"
 version = "0.3.0"
-source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=c04507fa69762ed4ad38997a309f069289387c51#c04507fa69762ed4ad38997a309f069289387c51"
+source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=e4e43a08d6c423c424b5b131f83cb8475e868d97#e4e43a08d6c423c424b5b131f83cb8475e868d97"
 dependencies = [
  "quick-xml",
  "serde",
@@ -805,7 +805,7 @@ dependencies = [
 
 [[package]]
 name = "vmix-plugin"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "base64",
@@ -822,7 +822,7 @@ dependencies = [
 
 [[package]]
 name = "vmix-pool"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -835,7 +835,7 @@ dependencies = [
 [[package]]
 name = "vmix-rs"
 version = "0.3.0"
-source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=c04507fa69762ed4ad38997a309f069289387c51#c04507fa69762ed4ad38997a309f069289387c51"
+source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=e4e43a08d6c423c424b5b131f83cb8475e868d97#e4e43a08d6c423c424b5b131f83cb8475e868d97"
 dependencies = [
  "vmix-core",
  "vmix-shortcuts",
@@ -845,7 +845,7 @@ dependencies = [
 [[package]]
 name = "vmix-shortcuts"
 version = "0.3.0"
-source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=c04507fa69762ed4ad38997a309f069289387c51#c04507fa69762ed4ad38997a309f069289387c51"
+source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=e4e43a08d6c423c424b5b131f83cb8475e868d97#e4e43a08d6c423c424b5b131f83cb8475e868d97"
 dependencies = [
  "serde",
  "serde_json",
@@ -854,7 +854,7 @@ dependencies = [
 [[package]]
 name = "vmix-tcp"
 version = "0.3.0"
-source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=c04507fa69762ed4ad38997a309f069289387c51#c04507fa69762ed4ad38997a309f069289387c51"
+source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=e4e43a08d6c423c424b5b131f83cb8475e868d97#e4e43a08d6c423c424b5b131f83cb8475e868d97"
 dependencies = [
  "anyhow",
  "vmix-core",

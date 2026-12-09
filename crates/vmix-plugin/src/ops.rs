@@ -58,6 +58,7 @@ pub fn event_affects(kind: ActionKind, name: &str) -> bool {
         | ActionKind::PreviewStep
         | ActionKind::Ptz
         | ActionKind::ReplayCamera
+        | ActionKind::ReplayEvent
         | ActionKind::AudioAuto
         | ActionKind::SoloAllOff
         | ActionKind::DataSource => false,
@@ -172,6 +173,7 @@ pub fn segment_for(
         | ActionKind::PreviewStep
         | ActionKind::Ptz
         | ActionKind::ReplayCamera
+        | ActionKind::ReplayEvent
         | ActionKind::AudioAuto
         | ActionKind::SoloAllOff
         | ActionKind::DataSource => SegmentState::Neutral,
@@ -274,6 +276,7 @@ pub fn command_for(kind: ActionKind, params: &ActionParams) -> Option<Command> {
         ActionKind::PreviewStep => preview_step_function(params),
         ActionKind::Ptz => ptz_function(params),
         ActionKind::ReplayCamera => replay_camera_function(params),
+        ActionKind::ReplayEvent => replay_event_function(params),
         ActionKind::AudioAuto => audio_auto_function(params),
         ActionKind::SoloAllOff => "SoloAllOff".into(),
         ActionKind::DataSource => data_source_function(params),
@@ -1130,7 +1133,8 @@ fn ptz_function(params: &ActionParams) -> String {
 }
 
 fn camera_number(params: &ActionParams) -> u8 {
-    params.index.trim().parse::<u8>().unwrap_or(1).clamp(1, 8)
+    // vMix 30 raised the number of replay cameras from 8 to 16.
+    params.index.trim().parse::<u8>().unwrap_or(1).clamp(1, 16)
 }
 
 fn replay_camera_function(params: &ActionParams) -> String {
@@ -1141,6 +1145,16 @@ fn replay_camera_function(params: &ActionParams) -> String {
             params.channel.trim().chars().next().unwrap_or('A').to_ascii_uppercase()
         ),
         _ => format!("ReplayCamera{camera}"),
+    }
+}
+
+/// vMix 30 can select or play events by their ID, and export the active list.
+fn replay_event_function(params: &ActionParams) -> String {
+    match params.command_mode.as_str() {
+        "play" => "ReplayPlayEventsByID".into(),
+        "exportall" => "ReplayExportAllEvents".into(),
+        "exportselected" => "ReplayExportSelectedEvents".into(),
+        _ => "ReplaySelectEventsByID".into(),
     }
 }
 
@@ -1255,6 +1269,17 @@ fn query_for(kind: ActionKind, params: &ActionParams) -> Option<String> {
         ActionKind::Script | ActionKind::Preset | ActionKind::DataSource => {
             let value = encode(params.value.trim());
             join_query(&[("Value", value.as_ref())])
+        }
+        ActionKind::ReplayEvent => {
+            // Value is the ID list for select/play and the folder for exports.
+            let value = encode(params.value.trim());
+            match params.command_mode.as_str() {
+                "exportall" | "exportselected" => {
+                    let channel = replay_channel(params);
+                    join_query(&[("Value", value.as_ref()), ("Channel", channel.as_str())])
+                }
+                _ => join_query(&[("Value", value.as_ref())]),
+            }
         }
         ActionKind::Ptz => join_query(&[("Input", input)]),
         ActionKind::Replay => {
@@ -1471,6 +1496,62 @@ mod tests {
         state.mixes_present.insert(2);
         state.input_audio.insert(1, true);
         state
+    }
+
+    #[test]
+    fn replay_event_action_selects_plays_and_exports_by_id() {
+        let select = ActionParams {
+            value: "0,1,2".into(),
+            ..ActionParams::default()
+        };
+        let Command::Function { name, query } =
+            command_for(ActionKind::ReplayEvent, &select).unwrap()
+        else {
+            panic!("function");
+        };
+        assert_eq!(name, "ReplaySelectEventsByID");
+        assert_eq!(query.as_deref(), Some("Value=0%2C1%2C2"));
+
+        let play = ActionParams {
+            value: "3".into(),
+            command_mode: "play".into(),
+            ..ActionParams::default()
+        };
+        let Command::Function { name, query } =
+            command_for(ActionKind::ReplayEvent, &play).unwrap()
+        else {
+            panic!("function");
+        };
+        assert_eq!(name, "ReplayPlayEventsByID");
+        assert_eq!(query.as_deref(), Some("Value=3"));
+
+        let export = ActionParams {
+            value: "D:/replay".into(),
+            command_mode: "exportall".into(),
+            channel: "b".into(),
+            ..ActionParams::default()
+        };
+        let Command::Function { name, query } =
+            command_for(ActionKind::ReplayEvent, &export).unwrap()
+        else {
+            panic!("function");
+        };
+        assert_eq!(name, "ReplayExportAllEvents");
+        assert_eq!(query.as_deref(), Some("Value=D%3A%2Freplay&Channel=B"));
+    }
+
+    #[test]
+    fn replay_camera_action_reaches_camera_16() {
+        let camera = ActionParams {
+            index: "16".into(),
+            ..ActionParams::default()
+        };
+        let Command::Function { name, .. } =
+            command_for(ActionKind::ReplayCamera, &camera).unwrap()
+        else {
+            panic!("function");
+        };
+        assert_eq!(name, "ReplayCamera16");
     }
 
     #[test]
