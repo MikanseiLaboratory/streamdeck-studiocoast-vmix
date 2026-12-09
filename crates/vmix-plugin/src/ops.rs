@@ -1474,6 +1474,29 @@ mod tests {
     }
 
     #[test]
+    fn shortcut_catalog_covers_vmix_30() {
+        // vMix 30 added outputs 5-8, the Replay API helpers, OMT previews and
+        // master/bus gain. A stale vmix-rs pin would silently drop them from
+        // the property inspector.
+        assert_eq!(vmix_rs::shortcuts::HELP_VERSION, 30);
+        for name in [
+            "SetOutput5",
+            "SetOutput6",
+            "SetOutput7",
+            "SetOutput8",
+            "ReplaySelectEventsByID",
+            "ReplayExportAllEvents",
+            "OMTPreviewOn",
+            "SetMasterGain",
+        ] {
+            assert!(
+                vmix_rs::shortcuts::find(name).is_some(),
+                "shortcut catalog is missing {name}; bump the vmix-rs pin"
+            );
+        }
+    }
+
+    #[test]
     fn mix_two_sends_mix_equals_one_and_watches_input_mix_two() {
         let params = ActionParams {
             input: "1".into(),
