@@ -326,9 +326,9 @@ dependencies = [
 
 [[package]]
 name = "quick-xml"
-version = "0.34.0"
+version = "0.42.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f24d770aeca0eacb81ac29dfbc55ebcc09312fdd1f8bbecdc7e4a84e000e3b4"
+checksum = "41b1177fdf999d2321d3fb46ff47159d9c1fb9ad66a4879f8c50a0b504615e9b"
 dependencies = [
  "memchr",
  "serde",
@@ -433,9 +433,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.151"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -796,8 +796,9 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vmix-core"
-version = "0.2.2"
-source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=3d8496a2595123bc5bb9cb5f6f54512d79c59857#3d8496a2595123bc5bb9cb5f6f54512d79c59857"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b3c84120ff8f3434f2a89fbc9909b24dbac63d6336c64eed1f876493bd08d2ed"
 dependencies = [
  "quick-xml",
  "serde",
@@ -805,7 +806,7 @@ dependencies = [
 
 [[package]]
 name = "vmix-plugin"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "base64",
@@ -822,7 +823,7 @@ dependencies = [
 
 [[package]]
 name = "vmix-pool"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -834,8 +835,9 @@ dependencies = [
 
 [[package]]
 name = "vmix-rs"
-version = "0.2.2"
-source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=3d8496a2595123bc5bb9cb5f6f54512d79c59857#3d8496a2595123bc5bb9cb5f6f54512d79c59857"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3c56ce4def53ef41cbdac9d6a0edf3e2bc47bc2fd8e1e23642ca6228a17a5a8"
 dependencies = [
  "vmix-core",
  "vmix-shortcuts",
@@ -844,8 +846,9 @@ dependencies = [
 
 [[package]]
 name = "vmix-shortcuts"
-version = "0.2.2"
-source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=3d8496a2595123bc5bb9cb5f6f54512d79c59857#3d8496a2595123bc5bb9cb5f6f54512d79c59857"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e113a59ad4468d75dc9ca39792fe1bc215a74a9f442c19c11cc358c18ba1b67d"
 dependencies = [
  "serde",
  "serde_json",
@@ -853,8 +856,9 @@ dependencies = [
 
 [[package]]
 name = "vmix-tcp"
-version = "0.2.2"
-source = "git+https://github.com/MikanseiLaboratory/vmix-rs?rev=3d8496a2595123bc5bb9cb5f6f54512d79c59857#3d8496a2595123bc5bb9cb5f6f54512d79c59857"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc73d83459dacfdd0e6da3b2b97c46f8d769e414b1550361f04e937e835dfd37"
 dependencies = [
  "anyhow",
  "vmix-core",

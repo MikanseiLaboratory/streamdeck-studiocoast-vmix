@@ -188,6 +188,7 @@ fn icon_path(kind: ActionKind) -> &'static str {
         }
         ActionKind::Ptz => r#"<path d="M32 12v40M12 32h40"/>"#,
         ActionKind::ReplayCamera => r#"<path d="M16 32a16 16 0 1 0 4-10M16 14v10h10M46 20v24"/>"#,
+        ActionKind::ReplayEvent => r#"<path d="M16 20h32M16 32h20M16 44h32M44 26l10 6-10 6z"/>"#,
         ActionKind::AudioAuto => r#"<path d="M16 24h10l14-10v36L26 40H16zM46 22v20"/>"#,
         ActionKind::SoloAllOff => r#"<circle cx="32" cy="32" r="14"/><path d="M20 44l24-24"/>"#,
         ActionKind::DataSource => r#"<path d="M16 20h32v8H16zM16 32h32v8H16zM16 44h20"/>"#,

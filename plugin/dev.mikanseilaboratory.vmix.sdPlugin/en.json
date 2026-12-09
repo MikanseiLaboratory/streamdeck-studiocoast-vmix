@@ -32,6 +32,7 @@
   "dev.mikanseilaboratory.vmix.previewstep": { "Name": "Preview Step", "Tooltip": "Send the next or previous input to preview." },
   "dev.mikanseilaboratory.vmix.ptz": { "Name": "PTZ", "Tooltip": "Move, zoom, or home a PTZ input." },
   "dev.mikanseilaboratory.vmix.replaycamera": { "Name": "Replay Camera", "Tooltip": "Select a replay camera on A, B, or the selected channel." },
+  "dev.mikanseilaboratory.vmix.replayevent": { "Name": "Replay Events", "Tooltip": "Select, play, or export replay events by ID." },
   "dev.mikanseilaboratory.vmix.audioauto": { "Name": "Audio Auto", "Tooltip": "Turn audio auto on or off for an input." },
   "dev.mikanseilaboratory.vmix.soloalloff": { "Name": "Solo All Off", "Tooltip": "Turn solo off for every input and bus." },
   "dev.mikanseilaboratory.vmix.datasource": { "Name": "Data Source", "Tooltip": "Step or pause a data source." },
