@@ -8,9 +8,9 @@ Stream Deck plugin for any number of named vMix instances.
 
 ## Requirements
 
-- Stream Deck 6.4+
+- Stream Deck 7.1+
 - vMix 22+ with the TCP API enabled (Settings → Web Controller, port 8099)
-- Windows 10 or macOS 10.15+
+- Windows 10 or 11 (64-bit), macOS 13 Ventura or later
 
 ## Use
 

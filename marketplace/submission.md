@@ -72,18 +72,18 @@ rendering code.
 1. **Package — done.** The local checkout can only build Windows, so the macOS binary comes from CI:
 
    ```sh
-   git tag v0.3.0.0
-   git push origin v0.3.0.0
+   git tag v0.3.1.0
+   git push origin v0.3.1.0
    ```
 
    The `release` workflow assembles `bin/plugin.exe`, the universal `bin/plugin` (`lipo` of arm64 and
    x64) and the property inspector, runs `streamdeck pack`, and attaches
    `dev.mikanseilaboratory.vmix.streamDeckPlugin` to the GitHub release.
 
-   Tagged and published: <https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/tag/v0.3.0.0>
+   Tagged and published: <https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/tag/v0.3.1.0>
    — `dev.mikanseilaboratory.vmix.streamDeckPlugin`, 6.0 MB. Verified after download: `bin/plugin.exe`
    is a PE binary, `bin/plugin` starts with `ca fe ba be` (universal Mach-O), and the packaged
-   `manifest.json` reports `vMix Remote` 0.3.0.0 with 61 actions, 45 of them visible.
+   `manifest.json` reports `vMix Remote` 0.3.1.0 with 61 actions, 45 of them visible.
 
 2. **Maker Console** — <https://maker.elgato.com>
    - Create the organization `MikanseiLaboratory` and sign the Maker Agreement (one time).

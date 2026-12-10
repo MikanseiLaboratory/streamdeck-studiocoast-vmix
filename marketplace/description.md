@@ -24,7 +24,7 @@ sends, playback speed, replay jog and position.
 - Any vMix shortcut function, plus a raw function action
 
 Requirements: vMix 22 or later with the TCP API enabled (Settings > Web Controller, port 8099),
-Stream Deck 6.4 or later, Windows 10 or macOS 10.15 or later. The plugin only talks to vMix on your
+Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to vMix on your
 own network and collects no data.
 
 Listing artwork was created with AI assistance and edited by hand.
