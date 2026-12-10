@@ -4,7 +4,9 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use serde_json::{json, Value};
-use streamdeck_plugin::{async_trait, CommandSender, PluginLifecycle, Result, Target};
+use streamdeck_plugin::{
+    async_trait, CommandSender, PluginLifecycle, PluginService, Result, Target,
+};
 use tokio::sync::Mutex;
 use vmix_pool::{resolve_targets, PoolEvent, PoolOptions, VmixInstanceConfig, VmixPool};
 
@@ -906,6 +908,11 @@ fn summarize_settings(value: &Value) -> String {
 pub struct GlobalHook {
     pub state: AppState,
 }
+
+// The host starts the plugin state together with the Stream Deck sender; this plugin opens its
+// vMix connections per action instead of on start, so there is nothing to do here.
+#[async_trait]
+impl PluginService for AppState {}
 
 #[async_trait]
 impl PluginLifecycle for GlobalHook {

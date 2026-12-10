@@ -498,9 +498,9 @@ dependencies = [
 
 [[package]]
 name = "streamdeck-plugin"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f1a0865754b0c44d2c31ffb659582e52614599f741a76ce1bd301e6bfe16ecc"
+checksum = "1e86bdb67b2ad29f9b5106a582bcc3e7feffb1bb147713ccb3d3ea64c419a4c1"
 dependencies = [
  "async-trait",
  "futures",
@@ -519,9 +519,9 @@ dependencies = [
 
 [[package]]
 name = "streamdeck-plugin-macros"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "316662841525ba3264c3ea59e83e6b3585a75527187a8b948180461a77555b2b"
+checksum = "c0a89f3532599b3101fab07c62dca9e9dc1f73381c74c767a3488bbf2fab6069"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -530,9 +530,9 @@ dependencies = [
 
 [[package]]
 name = "streamdeck-plugin-protocol"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26ce1c84fec4053c30729d5a1fa9f4b08bd5621cebf35e652b6cc8f04f80c935"
+checksum = "dd98cd170e4aaaf9783162823988d04f6e88c86483d3db4a8ee9c466cd975822"
 dependencies = [
  "async-trait",
  "futures",
@@ -806,7 +806,7 @@ dependencies = [
 
 [[package]]
 name = "vmix-plugin"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "anyhow",
  "base64",
@@ -823,7 +823,7 @@ dependencies = [
 
 [[package]]
 name = "vmix-pool"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "serde",
  "serde_json",

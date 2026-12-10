@@ -4,7 +4,7 @@
   "Name": "vMix Remote",
   "Author": "MikanseiLaboratory",
   "Description": "vMix Remote puts any vMix instance on your Stream Deck. Switch program and preview, run transitions, fire overlays, and start or stop recording and streaming from one deck, or from several vMix machines on your network.\n\nKeys show live state: they light up when the matching input is on program, show which overlays are active, and follow vMix the moment it changes. On Stream Deck +, dials control volume, gain, mixer sends, playback speed, replay jog and position.\n\n- Any number of vMix instances, named in the property inspector\n- Program, Preview, Transition, Fade to Black, Overlay 1-8\n- Recording, Streaming, External, MultiCorder, Fullscreen, Snapshot\n- Replay: cameras, events, jog, speed, export\n- Audio: mute, solo, bus sends, gain, headphones, mixer\n- Titles, playlists, PTZ, browser inputs, scripts, presets, data sources\n- Any vMix shortcut function, plus a raw function action\n\nRequirements: vMix 22 or later with the TCP API enabled (Settings > Web Controller, port 8099), Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to vMix on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
-  "Version": "0.4.0.0",
+  "Version": "0.4.1.0",
   "Icon": "images/plugin",
   "Category": "vMix Remote",
   "CategoryIcon": "images/category",
