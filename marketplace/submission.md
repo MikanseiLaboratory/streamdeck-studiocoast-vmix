@@ -7,6 +7,18 @@ Everything Elgato asks for in [Become a Maker](https://docs.elgato.com/marketpla
 
 Run `node tools/marketplace/check-marketplace.mjs` to re-verify the machine-checkable rows.
 
+## 0. Compatibility
+
+| Field | Value |
+| --- | --- |
+| Stream Deck | 7.1 or later |
+| Windows | 10 or 11, 64-bit |
+| macOS | 13 Ventura or later |
+| vMix | 22 or later, TCP API on port 8099 |
+
+Stream Deck 6.9 and later already require macOS 13, so the manifest declares 13 and not the
+10.15 the plugin used to list. Windows stays at 10, which Stream Deck 7.1 still supports.
+
 ## 1. Plugin package
 
 | Requirement | Where | Status |
@@ -60,7 +72,7 @@ rendering code.
 ## 3. Text fields
 
 - **Name** — `vMix Remote`
-- **Description** — `marketplace/description.md` (1,189 characters; first 250 characters are prose)
+- **Description** — `marketplace/description.md` (1,209 characters; first 250 characters are prose)
 - **Release notes** — `marketplace/release-notes.md`
 - **Price** — Free.
 - **Tags** — Stream Deck, Windows, macOS, Stream Deck XL, Stream Deck +, video, live production
@@ -83,7 +95,8 @@ rendering code.
    Tagged and published: <https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/tag/v0.3.1.0>
    — `dev.mikanseilaboratory.vmix.streamDeckPlugin`, 6.0 MB. Verified after download: `bin/plugin.exe`
    is a PE binary, `bin/plugin` starts with `ca fe ba be` (universal Mach-O), and the packaged
-   `manifest.json` reports `vMix Remote` 0.3.1.0 with 61 actions, 45 of them visible.
+   `manifest.json` reports `vMix Remote` 0.3.1.0, `Software.MinimumVersion` 7.1, 61 actions with
+   45 visible.
 
 2. **Maker Console** — <https://maker.elgato.com>
    - Create the organization `MikanseiLaboratory` and sign the Maker Agreement (one time).
