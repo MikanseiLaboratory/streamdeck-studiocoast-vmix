@@ -1,6 +1,8 @@
 /target
 /pi/node_modules
 /artifacts
+/dist
+/tools/marketplace/node_modules
 .DS_Store
 crates/vmix-plugin/bindings
 **/*.sdPlugin/bin

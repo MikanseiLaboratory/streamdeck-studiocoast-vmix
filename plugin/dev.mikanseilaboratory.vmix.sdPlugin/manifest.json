@@ -1,85 +1,1025 @@
 {
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "dev.mikanseilaboratory.vmix",
-  "Name": "vMix [MikanseiLaboratory]",
-  "Author": "未完成成果物研究所",
-  "Description": "Control any number of vMix instances from Stream Deck.",
-  "Version": "0.2.2.0",
-  "Icon": "images/icon",
-  "Category": "vMix [MikanseiLaboratory]",
-  "CategoryIcon": "images/icon",
+  "Name": "vMix Remote",
+  "Author": "MikanseiLaboratory",
+  "Description": "vMix Remote puts any vMix instance on your Stream Deck. Switch program and preview, run transitions, fire overlays, and start or stop recording and streaming from one deck, or from several vMix machines on your network.\n\nKeys show live state: they light up when the matching input is on program, show which overlays are active, and follow vMix the moment it changes. On Stream Deck +, dials control volume, gain, mixer sends, playback speed, replay jog and position.\n\n- Any number of vMix instances, named in the property inspector\n- Program, Preview, Transition, Fade to Black, Overlay 1-8\n- Recording, Streaming, External, MultiCorder, Fullscreen, Snapshot\n- Replay: cameras, events, jog, speed, export\n- Audio: mute, solo, bus sends, gain, headphones, mixer\n- Titles, playlists, PTZ, browser inputs, scripts, presets, data sources\n- Any vMix shortcut function, plus a raw function action\n\nRequirements: vMix 22 or later with the TCP API enabled (Settings > Web Controller, port 8099), Stream Deck 6.4 or later, Windows 10 or macOS 10.15 or later. The plugin only talks to vMix on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
+  "Version": "0.3.0.0",
+  "Icon": "images/plugin",
+  "Category": "vMix Remote",
+  "CategoryIcon": "images/category",
   "CodePath": "bin/plugin",
   "CodePathWin": "bin/plugin.exe",
   "CodePathMac": "bin/plugin",
   "PropertyInspectorPath": "propertyinspector/index.html",
+  "URL": "https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix",
   "SDKVersion": 2,
   "Software": {
     "MinimumVersion": "6.4"
   },
   "OS": [
-    { "Platform": "windows", "MinimumVersion": "10" },
-    { "Platform": "mac", "MinimumVersion": "10.15" }
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.15"
+    }
   ],
   "Actions": [
-    { "UUID": "dev.mikanseilaboratory.vmix.program", "Name": "Program", "Icon": "images/icon", "Tooltip": "Switch the program input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.preview", "Name": "Preview", "Icon": "images/icon", "Tooltip": "Switch the preview input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.transition", "Name": "Transition", "Icon": "images/icon", "Tooltip": "Run Cut, Fade, Stinger 1-8, or a named effect.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.fadetoblack", "Name": "Fade to Black", "Icon": "images/icon", "Tooltip": "Toggle fade to black.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.overlay", "Name": "Overlay", "Icon": "images/icon", "Tooltip": "Control overlay 1 through 8.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.recording", "Name": "Recording", "Icon": "images/icon", "Tooltip": "Toggle recording.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.streaming", "Name": "Streaming", "Icon": "images/icon", "Tooltip": "Toggle streaming.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.external", "Name": "External", "Icon": "images/icon", "Tooltip": "Toggle external output.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.multicorder", "Name": "MultiCorder", "Icon": "images/icon", "Tooltip": "Toggle MultiCorder.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.fullscreen", "Name": "Fullscreen", "Icon": "images/icon", "Tooltip": "Toggle fullscreen.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.replay", "Name": "Replay", "Icon": "images/icon", "Tooltip": "Play, pause, or mark a replay.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.mute", "Name": "Mute", "Icon": "images/icon", "Tooltip": "Toggle mute. Lit means muted.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.solo", "Name": "Solo", "Icon": "images/icon", "Tooltip": "Toggle solo.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.bussend", "Name": "Bus Send", "Icon": "images/icon", "Tooltip": "Toggle a bus send.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.play", "Name": "Play", "Icon": "images/icon", "Tooltip": "Play or pause an input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.list", "Name": "List", "Icon": "images/icon", "Tooltip": "Move a list input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.title", "Name": "Title", "Icon": "images/icon", "Tooltip": "Set title text or an image.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.loop", "Name": "Loop", "Icon": "images/icon", "Tooltip": "Turn loop on or off for an input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.playlist", "Name": "Playlist", "Icon": "images/icon", "Tooltip": "Start, stop, or step the playlist.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }, { "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.restart", "Name": "Restart", "Icon": "images/icon", "Tooltip": "Restart an input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.quickplay", "Name": "Quick Play", "Icon": "images/icon", "Tooltip": "Quick Play an input to program.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.snapshot", "Name": "Snapshot", "Icon": "images/icon", "Tooltip": "Save a snapshot of the output or an input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.go", "Name": "GO", "Icon": "images/icon", "Tooltip": "Trigger the GO action on an input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.countdown", "Name": "Countdown", "Icon": "images/icon", "Tooltip": "Start, stop, pause, or suspend a title countdown.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.browser", "Name": "Browser", "Icon": "images/icon", "Tooltip": "Reload, move, or open a page on a browser input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.script", "Name": "Script", "Icon": "images/icon", "Tooltip": "Start or stop a vMix script.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.preset", "Name": "Preset", "Icon": "images/icon", "Tooltip": "Open the last preset, or open and save a preset file.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.previewstep", "Name": "Preview Step", "Icon": "images/icon", "Tooltip": "Send the next or previous input to preview.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.ptz", "Name": "PTZ", "Icon": "images/icon", "Tooltip": "Move, zoom, or home a PTZ input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.replaycamera", "Name": "Replay Camera", "Icon": "images/icon", "Tooltip": "Select a replay camera on A, B, or the selected channel.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.replayevent", "Name": "Replay Events", "Icon": "images/icon", "Tooltip": "Select, play, or export replay events by ID.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.audioauto", "Name": "Audio Auto", "Icon": "images/icon", "Tooltip": "Turn audio auto on or off for an input.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.soloalloff", "Name": "Solo All Off", "Icon": "images/icon", "Tooltip": "Turn solo off for every input and bus.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.datasource", "Name": "Data Source", "Icon": "images/icon", "Tooltip": "Step or pause a data source.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut", "Name": "Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-general", "Name": "General Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix General shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-audio", "Name": "Audio Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Audio shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-transition", "Name": "Transition Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Transition shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-output", "Name": "Output Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Output shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-title", "Name": "Title Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Title shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-input", "Name": "Input Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Input shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-overlay", "Name": "Overlay Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Overlay shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-playlist", "Name": "PlayList Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix PlayList shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-scripting", "Name": "Scripting Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Scripting shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-replay", "Name": "Replay Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Replay shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-ndi", "Name": "NDI Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix NDI shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-omt", "Name": "OMT Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix OMT shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-ptz", "Name": "PTZ Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix PTZ shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-preset", "Name": "Preset Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Preset shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-datasources", "Name": "DataSources Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix DataSources shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.shortcut-browser", "Name": "Browser Shortcut", "Icon": "images/icon", "Tooltip": "Send a vMix Browser shortcut function.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.raw", "Name": "Raw Function", "Icon": "images/icon", "Tooltip": "Send a vMix function. Type Play&Input=1, without the FUNCTION word.", "Controllers": ["Keypad"], "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.volume", "Name": "Volume Dial", "Icon": "images/icon", "Tooltip": "Adjust volume. Press to mute.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Volume", "Push": "Mute", "Touch": "Mute" } }, "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.replayjog", "Name": "Replay Jog", "Icon": "images/icon", "Tooltip": "Jog replay frames. Press to play or pause.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Jog frames", "Push": "Play / Pause", "Touch": "Play / Pause" } }, "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.gain", "Name": "Gain Dial", "Icon": "images/icon", "Tooltip": "Adjust input gain. Press to reset to 0 dB.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Gain", "Push": "Reset 0 dB", "Touch": "Reset 0 dB" } }, "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.headphones", "Name": "Headphones Dial", "Icon": "images/icon", "Tooltip": "Adjust master headphones. Press for full.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Headphones", "Push": "Full", "Touch": "Full" } }, "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.mixer", "Name": "Mixer Dial", "Icon": "images/icon", "Tooltip": "Adjust a bus or channel mixer send.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Mixer", "Push": "Full", "Touch": "Full" } }, "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.rate", "Name": "Rate Dial", "Icon": "images/icon", "Tooltip": "Adjust playback rate or slow motion. Press for 1.00x.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Rate", "Push": "1.00x", "Touch": "1.00x" } }, "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.replayspeed", "Name": "Replay Speed", "Icon": "images/icon", "Tooltip": "Adjust replay speed. Press to play or pause.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Replay speed", "Push": "Play / Pause", "Touch": "Play / Pause" } }, "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.position", "Name": "Position Dial", "Icon": "images/icon", "Tooltip": "Scrub media position. Press to play or pause.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Position", "Push": "Play / Pause", "Touch": "Play / Pause" } }, "States": [{ "Image": "images/icon" }] },
-    { "UUID": "dev.mikanseilaboratory.vmix.rawdial", "Name": "Raw Function", "Icon": "images/icon", "Tooltip": "Send a vMix function from the dial. Type Play&Input=1, without the FUNCTION word.", "Controllers": ["Encoder"], "Encoder": { "layout": "$B1", "TriggerDescription": { "Rotate": "Function", "Push": "Function", "Touch": "Function" } }, "States": [{ "Image": "images/icon" }] }
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.program",
+      "Name": "Program",
+      "Icon": "images/actions/program",
+      "Tooltip": "Switch the program input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/program"
+        },
+        {
+          "Image": "images/keys/program"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.preview",
+      "Name": "Preview",
+      "Icon": "images/actions/preview",
+      "Tooltip": "Switch the preview input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/preview"
+        },
+        {
+          "Image": "images/keys/preview"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.transition",
+      "Name": "Transition",
+      "Icon": "images/actions/transition",
+      "Tooltip": "Run Cut, Fade, Stinger 1-8, or a named effect.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/transition"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.fadetoblack",
+      "Name": "Fade to Black",
+      "Icon": "images/actions/fade-to-black",
+      "Tooltip": "Toggle fade to black.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/fade-to-black"
+        },
+        {
+          "Image": "images/keys/fade-to-black"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.overlay",
+      "Name": "Overlay",
+      "Icon": "images/actions/overlay",
+      "Tooltip": "Control overlay 1 through 8.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/overlay"
+        },
+        {
+          "Image": "images/keys/overlay"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.recording",
+      "Name": "Recording",
+      "Icon": "images/actions/recording",
+      "Tooltip": "Toggle recording.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/recording"
+        },
+        {
+          "Image": "images/keys/recording"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.streaming",
+      "Name": "Streaming",
+      "Icon": "images/actions/streaming",
+      "Tooltip": "Toggle streaming.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/streaming"
+        },
+        {
+          "Image": "images/keys/streaming"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.external",
+      "Name": "External",
+      "Icon": "images/actions/external",
+      "Tooltip": "Toggle external output.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/external"
+        },
+        {
+          "Image": "images/keys/external"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.multicorder",
+      "Name": "MultiCorder",
+      "Icon": "images/actions/multi-corder",
+      "Tooltip": "Toggle MultiCorder.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/multi-corder"
+        },
+        {
+          "Image": "images/keys/multi-corder"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.fullscreen",
+      "Name": "Fullscreen",
+      "Icon": "images/actions/fullscreen",
+      "Tooltip": "Toggle fullscreen.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/fullscreen"
+        },
+        {
+          "Image": "images/keys/fullscreen"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.replay",
+      "Name": "Replay",
+      "Icon": "images/actions/replay",
+      "Tooltip": "Play, pause, or mark a replay.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/replay"
+        },
+        {
+          "Image": "images/keys/replay"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.mute",
+      "Name": "Mute",
+      "Icon": "images/actions/mute",
+      "Tooltip": "Toggle mute. Lit means muted.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/mute"
+        },
+        {
+          "Image": "images/keys/mute"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.solo",
+      "Name": "Solo",
+      "Icon": "images/actions/solo",
+      "Tooltip": "Toggle solo.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/solo"
+        },
+        {
+          "Image": "images/keys/solo"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.bussend",
+      "Name": "Bus Send",
+      "Icon": "images/actions/bus-send",
+      "Tooltip": "Toggle a bus send.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/bus-send"
+        },
+        {
+          "Image": "images/keys/bus-send"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.play",
+      "Name": "Play",
+      "Icon": "images/actions/play",
+      "Tooltip": "Play or pause an input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/play"
+        },
+        {
+          "Image": "images/keys/play"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.list",
+      "Name": "List",
+      "Icon": "images/actions/list",
+      "Tooltip": "Move a list input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/list"
+        },
+        {
+          "Image": "images/keys/list"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.title",
+      "Name": "Title",
+      "Icon": "images/actions/title",
+      "Tooltip": "Set title text or an image.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/title"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.loop",
+      "Name": "Loop",
+      "Icon": "images/actions/loop",
+      "Tooltip": "Turn loop on or off for an input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/loop"
+        },
+        {
+          "Image": "images/keys/loop"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.playlist",
+      "Name": "Playlist",
+      "Icon": "images/actions/playlist",
+      "Tooltip": "Start, stop, or step the playlist.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/playlist"
+        },
+        {
+          "Image": "images/keys/playlist"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.restart",
+      "Name": "Restart",
+      "Icon": "images/actions/restart",
+      "Tooltip": "Restart an input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/restart"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.quickplay",
+      "Name": "Quick Play",
+      "Icon": "images/actions/quick-play",
+      "Tooltip": "Quick Play an input to program.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/quick-play"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.snapshot",
+      "Name": "Snapshot",
+      "Icon": "images/actions/snapshot",
+      "Tooltip": "Save a snapshot of the output or an input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/snapshot"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.go",
+      "Name": "GO",
+      "Icon": "images/actions/go",
+      "Tooltip": "Trigger the GO action on an input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/go"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.countdown",
+      "Name": "Countdown",
+      "Icon": "images/actions/countdown",
+      "Tooltip": "Start, stop, pause, or suspend a title countdown.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/countdown"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.browser",
+      "Name": "Browser",
+      "Icon": "images/actions/browser",
+      "Tooltip": "Reload, move, or open a page on a browser input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/browser"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.script",
+      "Name": "Script",
+      "Icon": "images/actions/script",
+      "Tooltip": "Start or stop a vMix script.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/script"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.preset",
+      "Name": "Preset",
+      "Icon": "images/actions/preset",
+      "Tooltip": "Open the last preset, or open and save a preset file.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/preset"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.previewstep",
+      "Name": "Preview Step",
+      "Icon": "images/actions/preview-step",
+      "Tooltip": "Send the next or previous input to preview.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/preview-step"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.ptz",
+      "Name": "PTZ",
+      "Icon": "images/actions/ptz",
+      "Tooltip": "Move, zoom, or home a PTZ input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/ptz"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.replaycamera",
+      "Name": "Replay Camera",
+      "Icon": "images/actions/replay-camera",
+      "Tooltip": "Select a replay camera on A, B, or the selected channel.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/replay-camera"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.replayevent",
+      "Name": "Replay Events",
+      "Icon": "images/actions/replay-event",
+      "Tooltip": "Select, play, or export replay events by ID.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/replay-event"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.audioauto",
+      "Name": "Audio Auto",
+      "Icon": "images/actions/audio-auto",
+      "Tooltip": "Turn audio auto on or off for an input.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/audio-auto"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.soloalloff",
+      "Name": "Solo All Off",
+      "Icon": "images/actions/solo-all-off",
+      "Tooltip": "Turn solo off for every input and bus.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/solo-all-off"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.datasource",
+      "Name": "Data Source",
+      "Icon": "images/actions/data-source",
+      "Tooltip": "Step or pause a data source.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/data-source"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut",
+      "Name": "Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-general",
+      "Name": "General Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix General shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-audio",
+      "Name": "Audio Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Audio shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-transition",
+      "Name": "Transition Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Transition shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-output",
+      "Name": "Output Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Output shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-title",
+      "Name": "Title Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Title shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-input",
+      "Name": "Input Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Input shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-overlay",
+      "Name": "Overlay Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Overlay shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-playlist",
+      "Name": "PlayList Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix PlayList shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-scripting",
+      "Name": "Scripting Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Scripting shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-replay",
+      "Name": "Replay Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Replay shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-ndi",
+      "Name": "NDI Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix NDI shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-omt",
+      "Name": "OMT Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix OMT shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-ptz",
+      "Name": "PTZ Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix PTZ shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-preset",
+      "Name": "Preset Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Preset shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-datasources",
+      "Name": "DataSources Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix DataSources shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.shortcut-browser",
+      "Name": "Browser Shortcut",
+      "Icon": "images/actions/shortcut",
+      "Tooltip": "Send a vMix Browser shortcut function.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/shortcut"
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.raw",
+      "Name": "Raw Function",
+      "Icon": "images/actions/raw",
+      "Tooltip": "Send a vMix function. Type Play&Input=1, without the FUNCTION word.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/raw"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.volume",
+      "Name": "Volume Dial",
+      "Icon": "images/actions/volume",
+      "Tooltip": "Adjust volume. Press to mute.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Volume",
+          "Push": "Mute",
+          "Touch": "Mute"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/volume"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.replayjog",
+      "Name": "Replay Jog",
+      "Icon": "images/actions/replay-jog",
+      "Tooltip": "Jog replay frames. Press to play or pause.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Jog frames",
+          "Push": "Play / Pause",
+          "Touch": "Play / Pause"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/replay-jog"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.gain",
+      "Name": "Gain Dial",
+      "Icon": "images/actions/gain",
+      "Tooltip": "Adjust input gain. Press to reset to 0 dB.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Gain",
+          "Push": "Reset 0 dB",
+          "Touch": "Reset 0 dB"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/gain"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.headphones",
+      "Name": "Headphones Dial",
+      "Icon": "images/actions/headphones",
+      "Tooltip": "Adjust master headphones. Press for full.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Headphones",
+          "Push": "Full",
+          "Touch": "Full"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/headphones"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.mixer",
+      "Name": "Mixer Dial",
+      "Icon": "images/actions/mixer",
+      "Tooltip": "Adjust a bus or channel mixer send.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Mixer",
+          "Push": "Full",
+          "Touch": "Full"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/mixer"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.rate",
+      "Name": "Rate Dial",
+      "Icon": "images/actions/rate",
+      "Tooltip": "Adjust playback rate or slow motion. Press for 1.00x.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Rate",
+          "Push": "1.00x",
+          "Touch": "1.00x"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/rate"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.replayspeed",
+      "Name": "Replay Speed",
+      "Icon": "images/actions/replay-speed",
+      "Tooltip": "Adjust replay speed. Press to play or pause.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Replay speed",
+          "Push": "Play / Pause",
+          "Touch": "Play / Pause"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/replay-speed"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.position",
+      "Name": "Position Dial",
+      "Icon": "images/actions/position",
+      "Tooltip": "Scrub media position. Press to play or pause.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Position",
+          "Push": "Play / Pause",
+          "Touch": "Play / Pause"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/position"
+        }
+      ]
+    },
+    {
+      "UUID": "dev.mikanseilaboratory.vmix.rawdial",
+      "Name": "Raw Function",
+      "Icon": "images/actions/raw-dial",
+      "Tooltip": "Send a vMix function from the dial. Type Play&Input=1, without the FUNCTION word.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Function",
+          "Push": "Function",
+          "Touch": "Function"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/keys/raw-dial"
+        }
+      ]
+    }
   ]
 }

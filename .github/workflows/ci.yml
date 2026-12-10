@@ -25,6 +25,9 @@ jobs:
         working-directory: streamdeck-studiocoast-vmix/pi
       - run: npm run build
         working-directory: streamdeck-studiocoast-vmix/pi
+      - name: Check Marketplace requirements
+        run: node tools/marketplace/check-marketplace.mjs
+        working-directory: streamdeck-studiocoast-vmix
 
   build:
     strategy:
