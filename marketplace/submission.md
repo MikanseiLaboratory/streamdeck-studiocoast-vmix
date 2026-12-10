@@ -56,7 +56,7 @@ The two conditions DRM puts on a plugin were both open before this release:
 | Condition | Status |
 | --- | --- |
 | Files are immutable — nothing is written into the plugin directory | was already true; logs go to `%APPDATA%\Elgato\StreamDeck\logs` / `~/Library/Logs/ElgatoStreamDeck` |
-| The manifest is not read at runtime | the framework read `manifest.json` on start to compare action UUIDs; `main` now runs `skip_manifest_check()`, and `crates/vmix-plugin/tests/manifest_actions.rs` does that comparison at test time instead |
+| The manifest is not read at runtime | `streamdeck-plugin` 0.2.0 no longer reads `manifest.json` on start; `crates/vmix-plugin/tests/manifest_actions.rs` does the UUID comparison with `verify_manifest` at test time |
 
 **Test the protected build before publishing.** Maker Console → the product → **Versions** → the new
 version has a DRM-protected download. Install that build on both platforms and add a couple of keys

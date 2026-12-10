@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.4.1.0
+
+- Builds on `streamdeck-plugin` 0.2.0, which no longer reads `manifest.json` at runtime. The
+  previous release worked around that in `main`; the workaround is gone and the action UUID
+  check runs in `crates/vmix-plugin/tests/manifest_actions.rs`.
+- Behaviour, settings and action IDs are unchanged.
+
 ## 0.4.0.0
 
 - **DRM protection.** The manifest now declares `SDKVersion: 3`, so Marketplace packages are

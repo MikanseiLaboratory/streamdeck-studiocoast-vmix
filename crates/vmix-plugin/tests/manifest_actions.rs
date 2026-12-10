@@ -1,17 +1,23 @@
 //! Keeps `manifest.json` and the compiled-in action registry in step.
 //!
-//! The plugin cannot do this at runtime: with DRM protection enabled the manifest is encrypted at
-//! rest, so `main` runs with the framework's manifest check disabled. This test is the replacement,
-//! and it runs in CI before anything is packaged.
+//! The host does not read the manifest at runtime: with DRM protection enabled the manifest is
+//! encrypted at rest, so this check lives in a test and runs before anything is packaged.
 
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-use streamdeck_plugin::Registry;
+use streamdeck_plugin::{verify_manifest, Registry};
 
 fn manifest_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../plugin/dev.mikanseilaboratory.vmix.sdPlugin/manifest.json")
+}
+
+fn read_manifest() -> serde_json::Value {
+    let path = manifest_path();
+    let text = std::fs::read_to_string(&path)
+        .unwrap_or_else(|error| panic!("cannot read {}: {error}", path.display()));
+    serde_json::from_str(&text).expect("manifest.json is not valid JSON")
 }
 
 #[test]
@@ -20,23 +26,15 @@ fn manifest_actions_match_registered_actions() {
 
     let mut registry = Registry::new();
     registry.add_registered();
-    let registered: BTreeSet<String> = registry
-        .uuids()
-        .into_iter()
-        .map(|uuid| uuid.to_ascii_lowercase())
-        .collect();
-
     let path = manifest_path();
-    let text = std::fs::read_to_string(&path)
-        .unwrap_or_else(|error| panic!("cannot read {}: {error}", path.display()));
-    let manifest: serde_json::Value =
-        serde_json::from_str(&text).expect("manifest.json is not valid JSON");
+    verify_manifest(&registry, &path)
+        .unwrap_or_else(|error| panic!("manifest and code disagree: {error}"));
 
-    let uuid = manifest["UUID"].as_str().expect("manifest has no UUID");
-    let actions = manifest["Actions"]
+    let manifest = read_manifest();
+    let uuid = manifest["UUID"].as_str().expect("manifest has no UUID").to_ascii_lowercase();
+    let declared: BTreeSet<String> = manifest["Actions"]
         .as_array()
-        .expect("manifest has no Actions");
-    let declared: BTreeSet<String> = actions
+        .expect("manifest has no Actions")
         .iter()
         .map(|action| {
             action["UUID"]
@@ -48,25 +46,16 @@ fn manifest_actions_match_registered_actions() {
 
     for action_uuid in &declared {
         assert!(
-            action_uuid.starts_with(&format!("{}.", uuid.to_ascii_lowercase())),
+            action_uuid.starts_with(&format!("{uuid}.")),
             "action UUID {action_uuid} is not prefixed with the plugin UUID {uuid}"
         );
     }
-
-    let missing: Vec<_> = declared.difference(&registered).collect();
-    let extra: Vec<_> = registered.difference(&declared).collect();
-    assert!(
-        missing.is_empty() && extra.is_empty(),
-        "manifest and code disagree: declared but not registered {missing:?}, registered but not declared {extra:?}"
-    );
 }
 
 #[test]
-fn manifest_declares_stream_deck_71_and_sdk_3() {
+fn manifest_declares_the_drm_pair() {
     // DRM protection requires SDKVersion 3 and Stream Deck 6.9+; the plugin targets 7.1.
-    let manifest: serde_json::Value =
-        serde_json::from_str(&std::fs::read_to_string(manifest_path()).expect("manifest readable"))
-            .expect("manifest is JSON");
+    let manifest = read_manifest();
 
     assert_eq!(manifest["SDKVersion"].as_u64(), Some(3), "SDKVersion");
     let minimum = manifest["Software"]["MinimumVersion"]
