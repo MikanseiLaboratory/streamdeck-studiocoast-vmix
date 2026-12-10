@@ -1,13 +1,27 @@
-# Release notes — 0.3.0.0
+# Release notes
+
+## 0.3.1.0
+
+- Requires **Stream Deck 7.1 or later**. The plugin now targets the current Stream Deck release
+  line; the minimum version is declared in the manifest, so Stream Deck will not offer the update to
+  older installs.
+- Declares macOS 13 Ventura as the minimum on macOS, which is what Stream Deck 7.1 itself requires.
+- Adds a support link (`SupportURL`) to the manifest, available from Stream Deck 6.9, so the
+  Stream Deck app and the product page can point at the issue tracker.
+
+No action or settings changed: action IDs, action settings and profiles are untouched by this
+release.
+
+## 0.3.0.0
 
 First Marketplace release.
 
-## New
+### New
 
 - Listed on Elgato Marketplace, so the plugin installs from the Stream Deck app instead of a
   GitHub release download.
 
-## Changed
+### Changed
 
 - Plugin is now named **vMix Remote**; the category in the actions list is **vMix Remote**.
 - New icon set: 256/512 plugin icon, 28/56 category icon, and a 20/40 monochrome icon for every
@@ -17,10 +31,10 @@ First Marketplace release.
   **Shortcut**, which already lets you pick the category, and they keep working in existing
   profiles under the same action IDs.
 
-## Notes
+### Notes
 
+- Windows 10+ and macOS 10.15+ are supported.
 - Existing profiles and action settings are unchanged: no action UUID changed.
-- Windows 10+ and macOS 10.15+ are supported, Stream Deck 6.4 or later.
 
 ## Marketplace submission
 
