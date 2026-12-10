@@ -62,15 +62,14 @@ rendering code.
 - **Name** — `vMix Remote`
 - **Description** — `marketplace/description.md` (1,189 characters; first 250 characters are prose)
 - **Release notes** — `marketplace/release-notes.md`
-- **Price** — free, or set a price; the price must match any other storefront
+- **Price** — Free.
 - **Tags** — Stream Deck, Windows, macOS, Stream Deck XL, Stream Deck +, video, live production
 - **Additional links** — repository, issue tracker
 - **AI usage** — declare the image generation, see the note at the end of `description.md`
 
 ## 4. Submit
 
-1. **Build the package for both platforms.** The local checkout can only build Windows; the macOS
-   binary comes from CI:
+1. **Package — done.** The local checkout can only build Windows, so the macOS binary comes from CI:
 
    ```sh
    git tag v0.3.0.0
@@ -80,6 +79,11 @@ rendering code.
    The `release` workflow assembles `bin/plugin.exe`, the universal `bin/plugin` (`lipo` of arm64 and
    x64) and the property inspector, runs `streamdeck pack`, and attaches
    `dev.mikanseilaboratory.vmix.streamDeckPlugin` to the GitHub release.
+
+   Tagged and published: <https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/tag/v0.3.0.0>
+   — `dev.mikanseilaboratory.vmix.streamDeckPlugin`, 6.0 MB. Verified after download: `bin/plugin.exe`
+   is a PE binary, `bin/plugin` starts with `ca fe ba be` (universal Mach-O), and the packaged
+   `manifest.json` reports `vMix Remote` 0.3.0.0 with 61 actions, 45 of them visible.
 
 2. **Maker Console** — <https://maker.elgato.com>
    - Create the organization `MikanseiLaboratory` and sign the Maker Agreement (one time).

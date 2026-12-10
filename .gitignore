@@ -7,3 +7,4 @@
 crates/vmix-plugin/bindings
 **/*.sdPlugin/bin
 **/*.sdPlugin/propertyinspector
+/marketplace/build
