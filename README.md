@@ -1,13 +1,15 @@
-# vMix Plugin for StreamDeck
+# vMix Remote for Stream Deck
 
 Stream Deck plugin for any number of named vMix instances.
 
-Download the latest plugin from the [releases page](https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/latest).
+- **Marketplace** — coming soon; this release is the submission.
+- **Manual install** — [latest release](https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/latest)
+  (`.streamDeckPlugin`, double-click to install).
 
 ## Requirements
 
 - Stream Deck 6.4+
-- vMix with the TCP API enabled (Settings → Web Controller, port 8099)
+- vMix 22+ with the TCP API enabled (Settings → Web Controller, port 8099)
 - Windows 10 or macOS 10.15+
 
 ## Use
@@ -23,7 +25,7 @@ If it stays on Connecting or Unreachable, the reason is on the instance card. Th
 
 ## Build
 
-`vmix-rs` is pulled from GitHub at the revision pinned in `Cargo.toml`.
+`vmix-rs` is pulled from crates.io at the version pinned in `Cargo.toml`.
 
 ```sh
 cargo test --workspace
@@ -31,7 +33,25 @@ cargo run -p vmix-plugin --bin typegen
 cd pi && npm install && npm run build
 ```
 
-`INSTALL=1 ./publish.sh` installs the local build.
+`INSTALL=1 ./publish.sh` installs the local build. `publish.ps1 -Pack` also produces the
+`.streamDeckPlugin` installer.
+
+## Icons and Marketplace assets
+
+The icon set and the listing images are generated, not hand-drawn, so they cannot drift from what
+the plugin paints on a key:
+
+```sh
+cd tools/marketplace && npm install
+
+npm run icons     # images/plugin, images/category, images/actions, images/keys
+npm run listing   # marketplace/app-icon-288.png, thumbnail and gallery
+npm run check     # manifest and asset rules that CI can verify
+```
+
+Both scripts read the glyph paths and action IDs from `crates/vmix-plugin/src/render.rs` and
+`actions.rs`. See [marketplace/submission.md](marketplace/submission.md) for the publishing
+checklist and [marketplace/description.md](marketplace/description.md) for the listing copy.
 
 ## License
 
