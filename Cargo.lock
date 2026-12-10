@@ -806,7 +806,7 @@ dependencies = [
 
 [[package]]
 name = "vmix-plugin"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "anyhow",
  "base64",
@@ -823,7 +823,7 @@ dependencies = [
 
 [[package]]
 name = "vmix-pool"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "serde",
  "serde_json",

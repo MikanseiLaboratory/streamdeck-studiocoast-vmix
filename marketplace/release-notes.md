@@ -1,5 +1,14 @@
 # Release notes
 
+## 0.4.0.0
+
+- **DRM protection.** The manifest now declares `SDKVersion: 3`, so Marketplace packages are
+  encrypted and integrity-checked after upload. Requires Stream Deck 7.1 or later.
+- The plugin no longer reads `manifest.json` at runtime, which DRM does not allow. The action UUID
+  check moved to `crates/vmix-plugin/tests/manifest_actions.rs`, so a mismatch still fails the build.
+
+Behaviour, settings and action IDs are unchanged.
+
 ## 0.3.1.0
 
 - Requires **Stream Deck 7.1 or later**. The plugin now targets the current Stream Deck release

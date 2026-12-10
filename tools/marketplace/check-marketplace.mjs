@@ -7,7 +7,7 @@
 //        https://docs.elgato.com/guidelines/products
 // Exits non-zero on an error, so CI can fail the build.
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { imagesDir, pluginDir, root } from "./lib.mjs";
 
@@ -16,6 +16,17 @@ const warnings = [];
 
 const fail = (message) => problems.push(message);
 const warn = (message) => warnings.push(message);
+
+function globSources(dir, extension) {
+  if (!existsSync(dir)) return [];
+  const found = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...globSources(full, extension));
+    else if (entry.name.endsWith(extension)) found.push(full);
+  }
+  return found;
+}
 
 const manifest = JSON.parse(readFileSync(path.join(pluginDir, "manifest.json"), "utf8"));
 const uuid = manifest.UUID;
@@ -40,6 +51,34 @@ const description = manifest.Description ?? "";
 if (description.length < 250) fail(`Description is ${description.length} characters, 250 or more is required`);
 if (description.length > 1500) fail(`Description is ${description.length} characters, 1500 is the limit`);
 if (!/requirements?:/i.test(description)) warn("Description does not list the requirements");
+
+// ---------------------------------------------------------------- DRM
+
+// DRM needs SDKVersion 3 and Stream Deck 6.9+; the manifest must not be read at runtime, and the
+// files shipped in the plugin must stay untouched.
+const minimum = manifest.Software?.MinimumVersion ?? "";
+const [minimumMajor, minimumMinor] = minimum.split(".").map(Number);
+if (manifest.SDKVersion !== 3) {
+  warn(`SDKVersion is ${manifest.SDKVersion}; DRM protection requires 3`);
+} else if (minimumMajor < 6 || (minimumMajor === 6 && minimumMinor < 9)) {
+  fail(`DRM needs Stream Deck 6.9 or later, manifest says ${minimum}`);
+}
+
+const runtimeSources = [
+  ...globSources(path.join(root, "crates"), ".rs"),
+  ...globSources(path.join(root, "pi/src"), ".ts"),
+  ...globSources(path.join(root, "pi/src"), ".tsx"),
+];
+for (const file of runtimeSources) {
+  if (file.includes(`${path.sep}tests${path.sep}`) || file.endsWith("typegen.rs")) continue;
+  const text = readFileSync(file, "utf8");
+  const lines = text.split(/\r?\n/);
+  lines.forEach((line, index) => {
+    if (/\bmanifest\.json\b/.test(line) && !line.trimStart().startsWith("//")) {
+      fail(`plugin reads manifest.json at runtime (DRM forbids it): ${path.relative(root, file)}:${index + 1}`);
+    }
+  });
+}
 
 // ---------------------------------------------------------------- images
 

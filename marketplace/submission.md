@@ -47,10 +47,20 @@ number. Consolidating the four audio dials and four transport dials into two mod
 would take it to 37 and is a sensible follow-up, but it changes settings for existing users, so it
 is not part of this release.
 
-**DRM.** Not enabled. DRM requires `SDKVersion: 3` and `Software.MinimumVersion: "6.9"`; enabling it
-changes how the packaged files are decrypted at install and could not be exercised against real
-hardware here. Turn it on deliberately (bump both fields, then test with the DRM-protected build
-downloaded from Maker Console → Versions) once the current release is live.
+**DRM.** Enabled. `SDKVersion: 3` plus `Software.MinimumVersion: "7.1"` is the pair Maker Console
+needs; the package is encrypted and integrity-checked when it is uploaded, not when it is packed
+locally, so the file you upload is plain and the file users install is not.
+
+The two conditions DRM puts on a plugin were both open before this release:
+
+| Condition | Status |
+| --- | --- |
+| Files are immutable — nothing is written into the plugin directory | was already true; logs go to `%APPDATA%\Elgato\StreamDeck\logs` / `~/Library/Logs/ElgatoStreamDeck` |
+| The manifest is not read at runtime | the framework read `manifest.json` on start to compare action UUIDs; `main` now runs `skip_manifest_check()`, and `crates/vmix-plugin/tests/manifest_actions.rs` does that comparison at test time instead |
+
+**Test the protected build before publishing.** Maker Console → the product → **Versions** → the new
+version has a DRM-protected download. Install that build on both platforms and add a couple of keys
+before submitting; if the plugin starts, the encryption path works.
 
 ## 2. Listing media
 
@@ -84,18 +94,18 @@ rendering code.
 1. **Package — done.** The local checkout can only build Windows, so the macOS binary comes from CI:
 
    ```sh
-   git tag v0.3.1.0
-   git push origin v0.3.1.0
+   git tag v0.4.0.0
+   git push origin v0.4.0.0
    ```
 
    The `release` workflow assembles `bin/plugin.exe`, the universal `bin/plugin` (`lipo` of arm64 and
    x64) and the property inspector, runs `streamdeck pack`, and attaches
    `dev.mikanseilaboratory.vmix.streamDeckPlugin` to the GitHub release.
 
-   Tagged and published: <https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/tag/v0.3.1.0>
+   Tagged and published: <https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/tag/v0.4.0.0>
    — `dev.mikanseilaboratory.vmix.streamDeckPlugin`, 6.0 MB. Verified after download: `bin/plugin.exe`
    is a PE binary, `bin/plugin` starts with `ca fe ba be` (universal Mach-O), and the packaged
-   `manifest.json` reports `vMix Remote` 0.3.1.0, `Software.MinimumVersion` 7.1, 61 actions with
+   `manifest.json` reports `vMix Remote` 0.4.0.0, `SDKVersion` 3, `Software.MinimumVersion` 7.1, 61 actions with
    45 visible.
 
 2. **Maker Console** — <https://maker.elgato.com>
