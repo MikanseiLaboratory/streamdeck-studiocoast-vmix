@@ -2,6 +2,7 @@
 
 ## 0.4.1.0
 
+- Action list: the inspector exposes 30 actions, the guideline's ceiling. The remaining actions stay registered, keep their UUIDs and keep working in existing profiles; they are hidden from the list because a general action covers them.
 - Builds on `streamdeck-plugin` 0.2.0, which no longer reads `manifest.json` at runtime. The
   previous release worked around that in `main`; the workaround is gone and the action UUID
   check runs in `crates/vmix-plugin/tests/manifest_actions.rs`.
@@ -13,9 +14,7 @@
   encrypted and integrity-checked after upload. Requires Stream Deck 7.1 or later.
 - The plugin no longer reads `manifest.json` at runtime, which DRM does not allow. The action UUID
   check moved to `crates/vmix-plugin/tests/manifest_actions.rs`, so a mismatch still fails the build.
-
 Behaviour, settings and action IDs are unchanged.
-
 ## 0.3.1.0
 
 - Requires **Stream Deck 7.1 or later**. The plugin now targets the current Stream Deck release
@@ -24,21 +23,14 @@ Behaviour, settings and action IDs are unchanged.
 - Declares macOS 13 Ventura as the minimum on macOS, which is what Stream Deck 7.1 itself requires.
 - Adds a support link (`SupportURL`) to the manifest, available from Stream Deck 6.9, so the
   Stream Deck app and the product page can point at the issue tracker.
-
 No action or settings changed: action IDs, action settings and profiles are untouched by this
 release.
-
 ## 0.3.0.0
-
 First Marketplace release.
-
 ### New
-
 - Listed on Elgato Marketplace, so the plugin installs from the Stream Deck app instead of a
   GitHub release download.
-
 ### Changed
-
 - Plugin is now named **vMix Remote**; the category in the actions list is **vMix Remote**.
 - New icon set: 256/512 plugin icon, 28/56 category icon, and a 20/40 monochrome icon for every
   action, so actions are distinguishable in the actions list.
@@ -46,13 +38,10 @@ First Marketplace release.
 - The 16 per-category shortcut actions are hidden from the actions list. They were duplicates of
   **Shortcut**, which already lets you pick the category, and they keep working in existing
   profiles under the same action IDs.
-
 ### Notes
-
 - Windows 10+ and macOS 10.15+ are supported.
 - Existing profiles and action settings are unchanged: no action UUID changed.
 
 ## Marketplace submission
-
 Attach `dist/dev.mikanseilaboratory.vmix.streamDeckPlugin` from the release workflow, and the
 listing media from `marketplace/`. See [submission.md](submission.md).

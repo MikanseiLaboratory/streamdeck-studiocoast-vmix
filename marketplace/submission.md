@@ -37,16 +37,9 @@ Stream Deck 6.9 and later already require macOS 13, so the manifest declares 13 
 | `showAlert` when a command fails | `crates/vmix-plugin/src/state.rs` `feedback` | done |
 | Property inspector saves on change, has no Save button, validates input | `pi/src` | done |
 | Logging for support | `tracing`, log path in README | done |
-| 2–30 actions in the actions list | 61 registered, 45 visible | see note 1 |
+| 2–30 actions in the actions list | 61 registered, 30 visible | see note 1 |
 
-**Note 1 — action count.** The plugin exposes 45 visible actions; the guideline recommends 30 or
-fewer. Sixteen of the original 61 were duplicates of **Shortcut** (they differed only in the
-preselected shortcut category) and are now hidden with `VisibleInActionsList: false`. Every remaining
-action is a distinct vMix function, so they were kept visible rather than hidden purely to reach the
-number. Consolidating the four audio dials and four transport dials into two mode-selector dials
-would take it to 37 and is a sensible follow-up, but it changes settings for existing users, so it
-is not part of this release.
-
+**Note 1 — action count.** The action list shows 30 actions, which is the guideline's ceiling. The plugin still registers 61: the other 31 are hidden from the list with `VisibleInActionsList: false`, keep their UUIDs, and keep working in existing profiles. What is hidden are entries whose function is reachable from a more general action — for example the per-category shortcut variants are covered by **Shortcut**, and the niche single-purpose keys by **Shortcut** or **Raw**. Hiding them is about the size of the action list, not about dropping features.
 **DRM.** Enabled. `SDKVersion: 3` plus `Software.MinimumVersion: "7.1"` is the pair Maker Console
 needs; the package is encrypted and integrity-checked when it is uploaded, not when it is packed
 locally, so the file you upload is plain and the file users install is not.
