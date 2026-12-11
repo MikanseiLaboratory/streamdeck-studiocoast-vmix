@@ -573,242 +573,226 @@
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-general",
       "Name": "General Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-general",
       "Tooltip": "Send a vMix General shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-general"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-audio",
       "Name": "Audio Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-audio",
       "Tooltip": "Send a vMix Audio shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-audio"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-transition",
       "Name": "Transition Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-transition",
       "Tooltip": "Send a vMix Transition shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-transition"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-output",
       "Name": "Output Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-output",
       "Tooltip": "Send a vMix Output shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-output"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-title",
       "Name": "Title Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-title",
       "Tooltip": "Send a vMix Title shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-title"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-input",
       "Name": "Input Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-input",
       "Tooltip": "Send a vMix Input shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-input"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-overlay",
       "Name": "Overlay Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-overlay",
       "Tooltip": "Send a vMix Overlay shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-overlay"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-playlist",
       "Name": "PlayList Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-playlist",
       "Tooltip": "Send a vMix PlayList shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-playlist"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-scripting",
       "Name": "Scripting Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-scripting",
       "Tooltip": "Send a vMix Scripting shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-scripting"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-replay",
       "Name": "Replay Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-replay",
       "Tooltip": "Send a vMix Replay shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-replay"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-ndi",
       "Name": "NDI Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-ndi",
       "Tooltip": "Send a vMix NDI shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-ndi"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-omt",
       "Name": "OMT Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-omt",
       "Tooltip": "Send a vMix OMT shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-omt"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-ptz",
       "Name": "PTZ Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-ptz",
       "Tooltip": "Send a vMix PTZ shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-ptz"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-preset",
       "Name": "Preset Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-preset",
       "Tooltip": "Send a vMix Preset shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-preset"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-datasources",
       "Name": "DataSources Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-datasources",
       "Tooltip": "Send a vMix DataSources shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-datasources"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.shortcut-browser",
       "Name": "Browser Shortcut",
-      "Icon": "images/actions/shortcut",
+      "Icon": "images/actions/shortcut-browser",
       "Tooltip": "Send a vMix Browser shortcut function.",
       "Controllers": [
         "Keypad"
       ],
       "States": [
         {
-          "Image": "images/keys/shortcut"
+          "Image": "images/keys/shortcut-browser"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.raw",
