@@ -1,3 +1,29 @@
+const SHORTCUT_GLYPHS = {
+  general: '<rect x="10" y="20" width="44" height="26" rx="4"/><path d="M18 28h4M28 28h4M38 28h4M18 37h28"/>',
+  audio:
+    '<path d="M14 26h8l10-8v28l-10-8h-8z"/><path d="M40 24a12 12 0 0 1 0 16M46 18a20 20 0 0 1 0 28"/>',
+  transition:
+    '<path d="M12 22h34M38 16l8 6-8 6"/><path d="M52 42H18M26 36l-8 6 8 6"/>',
+  output:
+    '<rect x="10" y="16" width="32" height="24" rx="3"/><path d="M18 48h16M26 40v8M46 28h8M50 24l6 4-6 4"/>',
+  title: '<path d="M16 18h32M32 18v24M22 46h20"/>',
+  input: '<path d="M10 24h20v16H10zM30 28l12-6v20l-12-6"/><path d="M14 46h36"/>',
+  overlay:
+    '<rect x="10" y="24" width="26" height="18" rx="2"/><rect x="28" y="14" width="26" height="18" rx="2"/>',
+  playlist: '<path d="M14 20h6M28 20h22M14 32h6M28 32h22M14 44h6M28 44h22"/>',
+  scripting:
+    '<path d="M22 20L10 32l12 12M42 20l12 12-12 12M36 14l-8 36"/>',
+  replay:
+    '<path d="M16 32a16 16 0 1 0 5-11M16 14v10h10"/><circle cx="32" cy="32" r="4"/>',
+  ndi: '<circle cx="20" cy="20" r="6"/><circle cx="44" cy="20" r="6"/><circle cx="32" cy="44" r="6"/><path d="M24 26l6 12M40 26l-6 12M26 20h12"/>',
+  omt: '<path d="M32 12v40M20 18l24 28M44 18L20 46"/>',
+  ptz: '<rect x="18" y="24" width="20" height="16" rx="3"/><path d="M38 28l8-4v16l-8-4M10 18l6 6-6 6"/>',
+  preset: '<path d="M20 12h24v40l-12-8-12 8z"/>',
+  datasources:
+    '<ellipse cx="32" cy="18" rx="14" ry="6"/><path d="M18 18v28c0 3 6 6 14 6s14-3 14-6V18M18 32c0 3 6 6 14 6s14-3 14-6"/>',
+  browser:
+    '<circle cx="32" cy="32" r="16"/><path d="M16 32h32M32 16c8 8 8 24 0 32M32 16c-8 8-8 24 0 32"/>'
+};
 // Generates the Stream Deck icon set from the glyphs the plugin already draws on keys.
 //
 //   node tools/marketplace/build-icons.mjs
@@ -101,6 +127,12 @@ async function main() {
     writeFileSync(path.join(keysDir, `${name}.svg`), keyFaceSvg(glyph));
     process.stdout.write(`  ${name}\n`);
   }
+  for (const [category, glyph] of Object.entries(SHORTCUT_GLYPHS)) {
+    const name = `shortcut-${category}`;
+    await writePng(actionIconSvg(glyph), path.join(actionsDir, `${name}.png`), 20);
+    await writePng(actionIconSvg(glyph), path.join(actionsDir, `${name}@2x.png`), 40);
+    writeFileSync(path.join(keysDir, `${name}.svg`), keyFaceSvg(glyph));
+  }
 
   await writePng(categoryIconSvg(), path.join(imagesDir, "category.png"), 28);
   await writePng(categoryIconSvg(), path.join(imagesDir, "category@2x.png"), 56);
@@ -114,3 +146,5 @@ main().catch((error) => {
   console.error(error);
   process.exit(1);
 });
+
+
