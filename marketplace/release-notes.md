@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.5.2.0
+
+- The sixteen per-category Shortcut actions are visible again, each with its own icon. Hiding them in 0.5.0.0 removed the way to pick a function list scoped to a category; the icon was the real problem and it is fixed.
+
+
 ## 0.5.1.0
 
 - Every action is listed again. The 2-30 action range is a Recommendation in the plugin guidelines' Grouping section, and hiding actions to reach it removed distinct functionality, so the previous release's hiding is reverted. UUIDs never changed.

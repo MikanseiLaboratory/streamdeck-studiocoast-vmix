@@ -37,7 +37,7 @@ Stream Deck 6.9 and later already require macOS 13, so the manifest declares 13 
 | `showAlert` when a command fails | `crates/vmix-plugin/src/state.rs` `feedback` | done |
 | Property inspector saves on change, has no Save button, validates input | `pi/src` | done |
 | Logging for support | `tracing`, log path in README | done |
-| 2–30 actions in the actions list | 61 registered, 45 visible | recommendation, see note 1 |
+| 2–30 actions in the actions list | 61 actions, all visible | recommendation, see note 1 |
 
 **Note 1 — action count.** The list shows 45 actions (61 registered, 16 hidden by earlier releases). The 2–30 range sits under **Recommendations** in the guidelines' "Grouping" section, which opens with "you should aim to…", and the same section also says to "prefer splitting the action into smaller actions if necessary". vMix exposes a lot of functions, so each gets its own action rather than being folded into one configurable key; this is a deliberate deviation from the recommended range, not an oversight.
 **DRM.** Enabled. `SDKVersion: 3` plus `Software.MinimumVersion: "7.1"` is the pair Maker Console
