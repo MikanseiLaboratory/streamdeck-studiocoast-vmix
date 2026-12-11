@@ -296,8 +296,7 @@
         {
           "Image": "images/keys/list"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.title",
@@ -328,8 +327,7 @@
         {
           "Image": "images/keys/loop"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.playlist",
@@ -346,8 +344,7 @@
         {
           "Image": "images/keys/playlist"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.restart",
@@ -361,8 +358,7 @@
         {
           "Image": "images/keys/restart"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.quickplay",
@@ -376,8 +372,7 @@
         {
           "Image": "images/keys/quick-play"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.snapshot",
@@ -419,8 +414,7 @@
         {
           "Image": "images/keys/countdown"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.browser",
@@ -434,8 +428,7 @@
         {
           "Image": "images/keys/browser"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.script",
@@ -449,8 +442,7 @@
         {
           "Image": "images/keys/script"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.preset",
@@ -464,8 +456,7 @@
         {
           "Image": "images/keys/preset"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.previewstep",
@@ -479,8 +470,7 @@
         {
           "Image": "images/keys/preview-step"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.ptz",
@@ -494,8 +484,7 @@
         {
           "Image": "images/keys/ptz"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.replaycamera",
@@ -509,8 +498,7 @@
         {
           "Image": "images/keys/replay-camera"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.replayevent",
@@ -524,8 +512,7 @@
         {
           "Image": "images/keys/replay-event"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.audioauto",
@@ -539,8 +526,7 @@
         {
           "Image": "images/keys/audio-auto"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.soloalloff",
@@ -554,8 +540,7 @@
         {
           "Image": "images/keys/solo-all-off"
         }
-      ],
-      "VisibleInActionsList": false
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.vmix.datasource",

@@ -8,7 +8,7 @@
 
 ## 0.4.1.0
 
-- Action list: the inspector exposes 30 actions, the guideline's ceiling. The remaining actions stay registered, keep their UUIDs and keep working in existing profiles; they are hidden from the list because a general action covers them.
+
 - Builds on `streamdeck-plugin` 0.2.0, which no longer reads `manifest.json` at runtime. The
   previous release worked around that in `main`; the workaround is gone and the action UUID
   check runs in `crates/vmix-plugin/tests/manifest_actions.rs`.
