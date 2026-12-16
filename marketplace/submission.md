@@ -68,9 +68,7 @@ All files are in `marketplace/`, 1920×960 PNG unless stated.
 | Gallery 3 | `gallery-3-functions-1920x960.png` | the action set as key faces |
 
 Regenerate with `node tools/marketplace/build-listing.mjs` after changing the glyphs in
-`crates/vmix-plugin/src/render.rs`. The photographic backdrops in `tools/marketplace/backdrop/` were
-generated with Gemini image generation and are composited under artwork drawn from the plugin's own
-rendering code.
+`crates/vmix-plugin/src/render.rs`. Every image is drawn by this repository: the background is an SVG gradient, and the deck, keys and labels come from the plugin's own rendering code. No stock or generated imagery is used.
 
 ## 3. Text fields
 
@@ -80,7 +78,7 @@ rendering code.
 - **Price** — Free.
 - **Tags** — Stream Deck, Windows, macOS, Stream Deck XL, Stream Deck +, video, live production
 - **Additional links** — repository, issue tracker
-- **AI usage** — declare the image generation, see the note at the end of `description.md`
+- **AI usage** — none. All listing media is drawn by `tools/marketplace/build-listing.mjs`; nothing is AI-generated.
 
 ## 4. Submit
 
