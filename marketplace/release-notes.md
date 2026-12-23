@@ -2,7 +2,7 @@
 
 ## 0.5.4.0
 
-- The description in the manifest no longer carries the AI-artwork note and now matches the Marketplace listing text.
+- Updated the product description to match the Marketplace listing text.
 
 
 ## 0.5.3.0
