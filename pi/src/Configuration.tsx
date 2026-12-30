@@ -78,7 +78,7 @@ export function Configuration() {
         <header className="config-header">
           <h1>vMix [MikanseiLaboratory]</h1>
         </header>
-        <p className="empty-note">Open this window from a key's property inspector.</p>
+        <p className="empty-note">Not connected to Stream Deck. Open this window from an action's property inspector to manage vMix instances.</p>
       </main>
     );
   }
@@ -91,7 +91,7 @@ export function Configuration() {
       <div className="config-body">
         <div className="sdpi-heading">vMix instances</div>
         {!ready && <p className="empty-note">Waiting for the property inspector…</p>}
-        {ready && instances.length === 0 && <p className="empty-note">No vMix instances yet. Add one to start controlling it from a key.</p>}
+        {ready && instances.length === 0 && <p className="empty-note">No saved vMix instances. Until you add one, the plugin falls back to 127.0.0.1:8099.</p>}
         <div className="obs-grid">
           {instances.map((instance, index) => (
             <InstanceCard
@@ -134,7 +134,7 @@ export function Configuration() {
               ])
             }
           >
-            Add vMix
+            Add instance
           </button>
           <button type="button" onClick={() => window.opener?.vmixConfig?.reconnect()}>
             Reconnect all
@@ -193,7 +193,7 @@ function InstanceCard({
         >
           :::
         </span>
-        <span className={`status-dot ${kind ?? ""}`} title={kind ?? "unknown"} />
+        <span className={`status-dot ${kind ?? ""}`} title={statusLabel(kind, status?.status)} />
         <strong>{instance.name || "vMix"}</strong>
         <span className="status-text">{statusLabel(kind, status?.status)}</span>
         <input type="color" value={instance.color} aria-label="Color" onChange={(event) => onChange({ ...instance, color: event.target.value })} />
@@ -210,7 +210,7 @@ function InstanceCard({
         />
       </div>
       <div className="sdpi-item">
-        <div className="sdpi-item-label">XML interval</div>
+        <div className="sdpi-item-label">XML poll (ms)</div>
         <input
           className="sdpi-item-value"
           type="number"
@@ -230,7 +230,7 @@ function InstanceCard({
         />
         <label htmlFor={`enabled-${instance.id}`}>
           <span></span>
-          Connect to this vMix
+          Connect to this instance
         </label>
       </div>
       <div className="card-actions">
@@ -238,7 +238,7 @@ function InstanceCard({
           Reconnect
         </button>
         <button type="button" onClick={onRemove}>
-          Remove
+          Remove instance
         </button>
       </div>
     </section>
@@ -271,6 +271,7 @@ function Groups({
           <div type="checkbox" className="sdpi-item targets">
             <div className="sdpi-item-label">Members</div>
             <div className="sdpi-item-value">
+              {instances.length === 0 && <span>No saved instances. Add one above first.</span>}
               {instances.map((instance) => {
                 const id = `group-${group.id}-${instance.id}`;
                 const on = group.members.includes(instance.id);
@@ -372,7 +373,7 @@ function statusLabel(kind: string | undefined, status: LiveInstance["status"]) {
       return detail ? `Connected · ${detail}` : "Connected";
     }
     case "connecting":
-      return "Connecting";
+      return "Connecting…";
     case "unreachable": {
       const message = status && "message" in status ? status.message : undefined;
       return message ? `Unreachable · ${message}` : "Unreachable";
