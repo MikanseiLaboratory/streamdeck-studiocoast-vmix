@@ -292,7 +292,7 @@ function TargetPicker({
             onChange(selectorFromMode(next, selected));
           }}
         >
-          <option value="all">All enabled</option>
+          <option value="all">All enabled instances</option>
           {groups.map((group) => (
             <option key={group.id} value={`group:${group.id}`}>
               Group: {group.name || "Untitled"}
@@ -311,7 +311,7 @@ function TargetPicker({
         <div type="checkbox" className="sdpi-item targets">
           <div className="sdpi-item-label">Instances</div>
           <div className="sdpi-item-value">
-            {instances.length === 0 && <span>No instances yet</span>}
+            {instances.length === 0 && <span>No saved instances. Open Manage instances to add one.</span>}
             {instances.map((instance) => {
               const id = `target-${instance.id}`;
               const on = selected.includes(instance.id);
@@ -419,6 +419,7 @@ function Params({
         <div type="select" className="sdpi-item">
           <div className="sdpi-item-label">Instance</div>
           <select className="sdpi-item-value select" value={activeId} onChange={(event) => setSelectedId(event.target.value)}>
+            {targeted.length === 0 && <option value="">No target selected</option>}
             {targeted.map((instance) => (
               <option key={instance.id} value={instance.id}>
                 {instance.name || "vMix"}
@@ -426,6 +427,9 @@ function Params({
             ))}
           </select>
         </div>
+      )}
+      {!shared && targeted.length === 0 && (
+        <p className="shortcut-note">Select at least one target instance above to edit its parameters.</p>
       )}
       {editors.map((editor) => (
         <ActionFields
@@ -503,7 +507,7 @@ function ActionFields({
         {kind === "replayspeed" ? (
           <ReplaySpeedStepField params={params} onChange={onChange} />
         ) : (
-          <StepField params={params} onChange={onChange} min={1} max={100} increment={1} />
+          <StepField label="Step (frames)" params={params} onChange={onChange} min={1} max={100} increment={1} />
         )}
         {kind === "replayspeed" && (
           <p className="shortcut-note">Each tick adds or subtracts this step. 0.01 is 1%.</p>
@@ -515,24 +519,24 @@ function ActionFields({
     return (
       <>
         <InputField params={params} inputs={inputs} dynamic={dynamic} onChange={onChange} />
-        <StepField params={params} onChange={onChange} min={0.5} max={6} increment={0.5} />
+        <StepField label="Step (dB)" params={params} onChange={onChange} min={0.5} max={6} increment={0.5} />
       </>
     );
   }
   if (kind === "headphones") {
-    return <StepField params={params} onChange={onChange} min={1} max={100} increment={1} />;
+    return <StepField label="Step (%)" params={params} onChange={onChange} min={1} max={100} increment={1} />;
   }
   if (kind === "mixer") {
     return (
       <>
         <InputField params={params} inputs={inputs} dynamic={dynamic} onChange={onChange} />
-        <SelectField label="Mixer" value={params.mixerMode} options={["bus", "channel"]} onChange={(mixerMode) => onChange({ ...params, mixerMode })} />
+        <SelectField label="Mixer" value={params.mixerMode} options={["bus", "channel"]} labels={["Bus", "Channel"]} onChange={(mixerMode) => onChange({ ...params, mixerMode })} />
         {params.mixerMode === "channel" ? (
           <NumberSelect label="Channel" value={Number(params.index) || 1} max={16} onChange={(index) => onChange({ ...params, index: String(index) })} />
         ) : (
           <SelectField label="Bus" value={params.bus} options={["A", "B", "C", "D", "E", "F", "G", "M"]} onChange={(bus) => onChange({ ...params, bus })} />
         )}
-        <StepField params={params} onChange={onChange} min={1} max={100} increment={1} />
+        <StepField label="Step (%)" params={params} onChange={onChange} min={1} max={100} increment={1} />
       </>
     );
   }
@@ -540,7 +544,7 @@ function ActionFields({
     return (
       <>
         <InputField params={params} inputs={inputs} dynamic={dynamic} onChange={onChange} />
-        <SelectField label="Mode" value={params.rateMode} options={["rate", "slow"]} onChange={(rateMode) => onChange({ ...params, rateMode })} />
+        <SelectField label="Mode" value={params.rateMode} options={["rate", "slow"]} labels={["Playback rate", "Slow motion"]} onChange={(rateMode) => onChange({ ...params, rateMode })} />
         <StepField params={params} onChange={onChange} min={0.05} max={1} increment={0.05} />
       </>
     );
@@ -549,7 +553,7 @@ function ActionFields({
     return (
       <>
         <InputField params={params} inputs={inputs} dynamic={dynamic} onChange={onChange} />
-        <StepField params={params} onChange={onChange} min={100} max={10000} increment={100} />
+        <StepField label="Step (ms)" params={params} onChange={onChange} min={100} max={10000} increment={100} />
       </>
     );
   }
@@ -560,7 +564,7 @@ function ActionFields({
         <TextField label="Rotate left" value={params.rawRotateDown} onChange={(rawRotateDown) => onChange({ ...params, rawRotateDown })} />
         <TextField label="Push" value={params.rawPush} onChange={(rawPush) => onChange({ ...params, rawPush })} />
         <TextField label="Touch" value={params.rawTouch} onChange={(rawTouch) => onChange({ ...params, rawTouch })} />
-        <p className="shortcut-note">Type Play&amp;Input=1. The FUNCTION word is added when sending. An empty field sends nothing.</p>
+        <p className="shortcut-note">Example: Play&amp;Input=1. FUNCTION is added automatically. Leave a field blank to send nothing.</p>
       </>
     );
   }
@@ -569,7 +573,7 @@ function ActionFields({
       <>
         <TextField label="Function" value={params.raw} onChange={(raw) => onChange({ ...params, raw })} />
         <TextField label="On release" value={params.rawRelease} onChange={(rawRelease) => onChange({ ...params, rawRelease })} />
-        <p className="shortcut-note">Type Play&amp;Input=1. The FUNCTION word is added when sending. An empty On release sends nothing.</p>
+        <p className="shortcut-note">Example: Play&amp;Input=1. FUNCTION is added automatically. Leave On release blank to send nothing.</p>
       </>
     );
   }
@@ -603,7 +607,7 @@ function ActionFields({
         <>
           <TextField label="Effect" value={params.effect} listId="transition-effects" options={EFFECTS} onChange={(effect) => onChange({ ...params, effect })} />
           {!hidesDuration(params.effect) && (
-            <TextField label="Duration" value={params.durationMs} onChange={(durationMs) => onChange({ ...params, durationMs })} />
+            <TextField label="Duration (ms)" value={params.durationMs} onChange={(durationMs) => onChange({ ...params, durationMs })} />
           )}
         </>
       )}
@@ -614,6 +618,7 @@ function ActionFields({
             label="Mode"
             value={params.overlayMode}
             options={["toggle", "in", "out", "off", "zoom", "last", "preview"]}
+            labels={["Toggle", "Transition in", "Transition out", "Off (cut)", "Zoom", "Toggle last", "Preview"]}
             onChange={(overlayMode) => onChange({ ...params, overlayMode })}
           />
         </>
@@ -624,7 +629,7 @@ function ActionFields({
             label="Action"
             value={params.replayAction}
             options={["play", "pause", "markin", "markout", "markinout", "channel", "startstop", "next", "previous"]}
-            labels={["Play", "Pause", "Mark In", "Mark Out", "Mark In/Out", "Channel", "Start/Stop Recording", "Select Next", "Select Previous"]}
+            labels={["Play / Pause", "Pause", "Mark In", "Mark Out", "Mark In/Out", "Select Channel", "Start/Stop Recording", "Select Next Event", "Select Previous Event"]}
             onChange={(replayAction) => onChange({ ...params, replayAction })}
           />
           {params.replayAction !== "startstop" && (
@@ -637,7 +642,7 @@ function ActionFields({
       )}
       {kind === "list" && (
         <>
-          <SelectField label="Action" value={params.listAction} options={["next", "previous", "select"]} onChange={(listAction) => onChange({ ...params, listAction })} />
+          <SelectField label="Action" value={params.listAction} options={["next", "previous", "select"]} labels={["Next item", "Previous item", "Select index"]} onChange={(listAction) => onChange({ ...params, listAction })} />
           {params.listAction === "select" && <TextField label="Index" value={params.index} onChange={(index) => onChange({ ...params, index })} />}
         </>
       )}
@@ -727,7 +732,7 @@ function DirectFields({
           label="Action"
           value={mode("start")}
           options={["start", "stop", "pause", "suspend"]}
-          labels={["Start", "Stop", "Pause", "Suspend"]}
+          labels={["Start", "Stop and reset", "Pause / Resume", "Pause only"]}
           onChange={setMode}
         />
         <TextField label="Selected name" value={params.selectedName} onChange={(selectedName) => onChange({ ...params, selectedName })} />
@@ -763,7 +768,7 @@ function DirectFields({
   if (kind === "preset") {
     return (
       <>
-        <SelectField label="Action" value={mode("last")} options={["last", "open", "save"]} labels={["Last", "Open", "Save"]} onChange={setMode} />
+        <SelectField label="Action" value={mode("last")} options={["last", "open", "save"]} labels={["Open last", "Open", "Save"]} onChange={setMode} />
         {params.commandMode !== "" && params.commandMode !== "last" && (
           <TextField label="Filename" value={params.value} onChange={(value) => onChange({ ...params, value })} />
         )}
@@ -887,6 +892,7 @@ function AudioFields({
           label="Target"
           value={params.audioTarget}
           options={["input", "master", "bus"]}
+          labels={["Input", "Master", "Bus"]}
           onChange={(audioTarget) => onChange({ ...params, audioTarget })}
         />
       )}
@@ -896,7 +902,7 @@ function AudioFields({
       {(kind === "bussend" || params.audioTarget === "bus") && (
         <SelectField label="Bus" value={params.bus} options={buses} onChange={(bus) => onChange({ ...params, bus })} />
       )}
-      {kind === "volume" && <StepField params={params} onChange={onChange} min={1} max={100} increment={1} />}
+      {kind === "volume" && <StepField label="Step (%)" params={params} onChange={onChange} min={1} max={100} increment={1} />}
     </>
   );
 }
@@ -908,9 +914,16 @@ function TitleFields({ params, onChange }: { params: ActionParams; onChange: (pa
         label="Action"
         value={params.titleAction}
         options={["settext", "visible", "setimage"]}
+        labels={["Set text", "Show text", "Set image"]}
         onChange={(titleAction) => onChange({ ...params, titleAction })}
       />
-      {params.titleAction !== "visible" && <TextField label="Value" value={params.value} onChange={(value) => onChange({ ...params, value })} />}
+      {params.titleAction !== "visible" && (
+        <TextField
+          label={params.titleAction === "setimage" ? "Filename" : "Text"}
+          value={params.value}
+          onChange={(value) => onChange({ ...params, value })}
+        />
+      )}
       <TextField label="Selected name" value={params.selectedName} onChange={(selectedName) => onChange({ ...params, selectedName })} />
     </>
   );
@@ -1035,7 +1048,7 @@ function ShortcutParam({
     return <MixField value={call.mix} mixes={mixes} onChange={(mix) => onChange({ ...call, mix })} />;
   }
   if (name === "Duration") {
-    return <TextField label="Duration" value={call.durationMs} onChange={(durationMs) => onChange({ ...call, durationMs })} />;
+    return <TextField label="Duration (ms)" value={call.durationMs} onChange={(durationMs) => onChange({ ...call, durationMs })} />;
   }
   if (name === "Value") {
     return <TextField label="Value" value={call.value} onChange={(value) => onChange({ ...call, value })} />;
@@ -1249,7 +1262,7 @@ function InputField({
       {allowNumber && <CheckRow
         label="Number"
         checked={useNumber}
-        text="Use number instead"
+        text="Use input number instead of key"
         onChange={(checked) => {
           const match = inputs.find((input) => input.key === current || String(input.number) === current);
           onChange({
@@ -1305,12 +1318,14 @@ function MixField({ value, mixes, onChange }: { value: number; mixes: number[]; 
 }
 
 function StepField({
+  label = "Step",
   params,
   onChange,
   min,
   max,
   increment
 }: {
+  label?: string;
   params: ActionParams;
   onChange: (params: ActionParams) => void;
   min: number;
@@ -1319,7 +1334,7 @@ function StepField({
 }) {
   return (
     <div className="sdpi-item">
-      <div className="sdpi-item-label">Step</div>
+      <div className="sdpi-item-label">{label}</div>
       <input
         className="sdpi-item-value"
         type="number"
@@ -1410,7 +1425,7 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
       <div className="sdpi-item-label">{label}</div>
       <input className="sdpi-item-value" type="color" value={shown} aria-label={label} onChange={(event) => onChange(event.target.value)} />
       <button className="sdpi-item-value" type="button" onClick={() => onChange("")}>
-        Instance
+        Use instance
       </button>
     </div>
   );

@@ -64,11 +64,11 @@
   },
   "dev.mikanseilaboratory.vmix.list": {
     "Name": "List",
-    "Tooltip": "Move a list input."
+    "Tooltip": "Select the next, previous, or numbered item in a list input."
   },
   "dev.mikanseilaboratory.vmix.title": {
     "Name": "Title",
-    "Tooltip": "Set title text or an image."
+    "Tooltip": "Set title text, show text, or set an image."
   },
   "dev.mikanseilaboratory.vmix.loop": {
     "Name": "Loop",
@@ -108,7 +108,7 @@
   },
   "dev.mikanseilaboratory.vmix.preset": {
     "Name": "Preset",
-    "Tooltip": "Open the last preset, or open and save a preset file."
+    "Tooltip": "Open the last preset, or open or save a preset file."
   },
   "dev.mikanseilaboratory.vmix.previewstep": {
     "Name": "Preview Step",
@@ -120,7 +120,7 @@
   },
   "dev.mikanseilaboratory.vmix.replaycamera": {
     "Name": "Replay Camera",
-    "Tooltip": "Select a replay camera on A, B, or the selected channel."
+    "Tooltip": "Select a replay camera on channel A–D or the selected channel."
   },
   "dev.mikanseilaboratory.vmix.replayevent": {
     "Name": "Replay Events",
@@ -208,7 +208,7 @@
   },
   "dev.mikanseilaboratory.vmix.raw": {
     "Name": "Raw Function",
-    "Tooltip": "Send a vMix function. Type Play&Input=1, without the FUNCTION word."
+    "Tooltip": "Send a vMix function. Example: Play&Input=1 (FUNCTION is added automatically)."
   },
   "dev.mikanseilaboratory.vmix.volume": {
     "Name": "Volume Dial",
@@ -224,11 +224,11 @@
   },
   "dev.mikanseilaboratory.vmix.headphones": {
     "Name": "Headphones Dial",
-    "Tooltip": "Adjust master headphones. Press for full."
+    "Tooltip": "Adjust master headphones volume. Press to set to 100%."
   },
   "dev.mikanseilaboratory.vmix.mixer": {
     "Name": "Mixer Dial",
-    "Tooltip": "Adjust a bus or channel mixer send."
+    "Tooltip": "Adjust a bus or channel mixer send. Press to set to 100%."
   },
   "dev.mikanseilaboratory.vmix.rate": {
     "Name": "Rate Dial",
@@ -244,6 +244,6 @@
   },
   "dev.mikanseilaboratory.vmix.rawdial": {
     "Name": "Raw Function",
-    "Tooltip": "Send a vMix function from the dial. Type Play&Input=1, without the FUNCTION word."
+    "Tooltip": "Send a vMix function from the dial. Example: Play&Input=1 (FUNCTION is added automatically)."
   }
 }
